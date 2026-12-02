@@ -54,3 +54,21 @@ export function relativeAge(updatedIso: string, nowIso: string): string {
   if (s < 129600) return `${Math.round(s / 3600)} h ago`;
   return `${Math.round(s / 86400)} d ago`;
 }
+
+/** Offset (ms) of `tz` from UTC at the given instant. */
+function offsetMs(utcMs: number, tz: string): number {
+  const p: Record<string, number> = {};
+  for (const x of new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(new Date(utcMs))) if (x.type !== 'literal') p[x.type] = Number(x.value);
+  return Date.UTC(p.year!, p.month! - 1, p.day!, p.hour!, p.minute!, p.second!) - Math.floor(utcMs / 1000) * 1000;
+}
+
+/** Convert a wall-clock time in `tz` to a UTC ISO string. Ambiguous autumn times resolve to the first (earlier) occurrence. */
+export function zonedToUtc(date: string, time: string, tz: string): string {
+  const [y, mo, d] = date.split('-').map(Number) as [number, number, number];
+  const [h, mi] = time.split(':').map(Number) as [number, number];
+  const naive = Date.UTC(y, mo - 1, d, h, mi);
+  const candidates = new Set([naive - offsetMs(naive - 86_400_000, tz), naive - offsetMs(naive + 86_400_000, tz)]);
+  const valid = [...candidates].filter((u) => naive - offsetMs(u, tz) === u).sort((a, b) => a - b);
+  const utc = valid[0] ?? naive - offsetMs(naive, tz); // nonexistent spring-forward time: fall back to the nearest offset
+  return new Date(utc).toISOString().replace('.000Z', 'Z');
+}
