@@ -28,7 +28,7 @@ function makePlayers(teams: Team[], rng: Rng): { players: Player[]; squads: Squa
   for (const t of teams) {
     const list: Player[] = [];
     SHIRT_POS.forEach((pos, i) => {
-      const name = `${FIRST[(n * 7 + i) % FIRST.length]} ${LAST[(n * 5 + i * 3) % LAST.length]}`;
+      const name = `${FIRST[n % FIRST.length]} ${LAST[Math.floor(n / FIRST.length) % LAST.length]}`; // 24×24 unique combinations
       const id = `player:synthetic-${t.id.split(':').pop()}-${i + 1}`;
       const p: Player = {
         id, name: `${name} (demo)`, nationality: 'Synthetic', position: pos, careerTeams: [{ teamId: t.id, fromYear: 2022 + Math.floor(rng.next() * 4) }], aliases: [],

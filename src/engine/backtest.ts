@@ -116,11 +116,10 @@ export function verdicts(summaries: EvaluationSummary[], order: string[]): Verdi
     const simpler = summaries.filter((o) => order.indexOf(o.modelId) < idx);
     const bestSimpler = simpler.length ? simpler.reduce((a, b) => (a.logLoss < b.logLoss ? a : b)) : undefined;
     const beats = !!bestSimpler && s.logLoss < bestSimpler.logLoss;
-    let message = '';
-    if (s.modelId === 'baseline') message = 'Reference model.';
-    else if (!base || !Number.isFinite(d)) message = 'No baseline to compare.';
-    else if (bestSimpler && !beats) message = `Does NOT improve on simpler model "${bestSimpler.modelId}" (log loss ${s.logLoss.toFixed(3)} vs ${bestSimpler.logLoss.toFixed(3)}).`;
-    else message = `Improves on simpler models (log loss ${s.logLoss.toFixed(3)}; baseline ${base.logLoss.toFixed(3)}).`;
+    const message = s.modelId === 'baseline' ? 'Reference model.'
+      : !base || !Number.isFinite(d) ? 'No baseline to compare.'
+      : bestSimpler && !beats ? `Does NOT improve on simpler model "${bestSimpler.modelId}" (log loss ${s.logLoss.toFixed(3)} vs ${bestSimpler.logLoss.toFixed(3)}).`
+      : `Improves on simpler models (log loss ${s.logLoss.toFixed(3)}; baseline ${base.logLoss.toFixed(3)}).`;
     return { modelId: s.modelId, vsBaselineLogLoss: d, beatsBaseline: Number.isFinite(d) && d < 0, message };
   });
 }

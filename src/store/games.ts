@@ -25,7 +25,9 @@ export function recordResult(s: GamesState, date: string, game: string, correct:
 
 /** Consecutive days (ending today, or yesterday if today isn't played yet) with a correct result. */
 export function currentStreak(s: GamesState, game: string, today: string): number {
-  let d = s.results[today]?.[game]?.correct ? today : shiftDate(today, -1);
+  const t = s.results[today]?.[game];
+  if (t && !t.correct) return 0; // a wrong answer today breaks the streak
+  let d = t ? today : shiftDate(today, -1);
   let n = 0;
   while (s.results[d]?.[game]?.correct) { n++; d = shiftDate(d, -1); }
   return n;

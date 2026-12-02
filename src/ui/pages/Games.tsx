@@ -62,7 +62,7 @@ function Choice({ game, kinds, today, state, update, statLine }: GP & { game: st
 function Order({ today, state, update, statLine }: GP) {
   const { bundle } = useData();
   const puzzle = bundle.puzzles.find((p) => p.kind === 'order-winners');
-  const answer = (puzzle?.answer as string[]) ?? [];
+  const answer = useMemo(() => (puzzle?.answer as string[]) ?? [], [puzzle]);
   const shuffled = useMemo(() => [...answer].sort((a, b) => hash(a + today) - hash(b + today)), [answer, today]);
   const [order, setOrder] = useState(shuffled);
   const [result, setResult] = useState<boolean>();

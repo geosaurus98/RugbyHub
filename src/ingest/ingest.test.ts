@@ -157,3 +157,14 @@ describe('TheSportsDB adapter', () => {
     expect(await api.next('1')).toEqual([]);
   });
 });
+
+describe('re-ingestion', () => {
+  it('importing the same file twice is idempotent (no duplicate matches, no changes)', () => {
+    const csv = 'date,competition,season,home,away,homeScore,awayScore\n2026-03-01,Demo League,2026,Mariners,Stags RFC,10,3';
+    const a = importResultsCsv(csv, { competition: comp, teams, sourceId: 's', fetchedAt: '2026-03-02T00:00:00Z' }).matches;
+    const first = mergeMatches([], a);
+    const second = mergeMatches(first.merged, a);
+    expect(second.merged).toHaveLength(1);
+    expect(second.changes).toEqual([]);
+  });
+});

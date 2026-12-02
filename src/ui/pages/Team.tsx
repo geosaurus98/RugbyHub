@@ -2,12 +2,11 @@ import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import type { Id, Match } from '../../domain/types';
 import { METRICS, allMetrics } from '../../engine/metrics';
-import { computeStandings } from '../../engine/standings';
-import { eloTimeline, fittedModel, headlineModelId, competitionSeasons, standingsFor } from '../../store/derive';
+import { eloTimeline, fittedModel, headlineModelId, standingsFor } from '../../store/derive';
 import { useData } from '../../store/data';
 import { usePrefs } from '../../store/prefs';
 import { age, formOf, headToHead, isFinished, num, pct, resultFor, teamMatches } from '../helpers';
-import { Card, Empty, FormBadges, MatchRow, Star, Tabs, TeamDot, TeamLink } from '../components';
+import { Card, Empty, FormBadges, MatchRow, Star, Tabs, TeamDot } from '../components';
 import { LineChart, colour } from '../charts';
 
 type Tab = 'overview' | 'seasons' | 'ratings' | 'h2h' | 'squad' | 'compare' | 'metrics';
@@ -157,7 +156,6 @@ function Metrics({ id, ms }: { id: Id; ms: Match[] }) {
   const seasons = [...new Set(ms.map((m) => m.seasonId))].map((s) => d.seasonById.get(s)!).sort((a, b) => b.startDate.localeCompare(a.startDate));
   const [sid, setSid] = useState(seasons[0]?.id ?? '');
   const res = allMetrics(id, ms.filter((m) => m.seasonId === sid), bundle.teamStats);
-  void competitionSeasons; void computeStandings;
   return (
     <Card title="Advanced metrics" right={<select value={sid} onChange={(e) => setSid(e.target.value)} aria-label="Season">{seasons.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}</select>}>
       <div className="table-wrap"><table><thead><tr><th className="l">Metric</th><th>Value</th><th>Matches with data</th><th className="l">Requires</th></tr></thead>

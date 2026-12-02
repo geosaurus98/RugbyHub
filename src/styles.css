@@ -39,7 +39,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .82r
 .grid { display: grid; gap: 14px; }
 .grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
 .grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: var(--shadow); min-width: 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: var(--shadow); min-width: 0; overflow-x: auto; }
 .card > header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
 .card > header h2 { margin: 0; }
 .muted { color: var(--muted); } .small { font-size: .82rem; } .right { text-align: right; } .center { text-align: center; }

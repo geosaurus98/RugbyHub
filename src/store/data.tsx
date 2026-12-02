@@ -12,17 +12,18 @@ interface Ctx { bundle: DataBundle; d: Derived }
 const C = createContext<Ctx | null>(null);
 
 /**
- * Loads `data/ingested.json` (real, locally ingested data) when present, otherwise the labelled synthetic demo.
+ * Loads the bundle named by `data/manifest.json` (real, locally ingested data or the labelled synthetic demo).
  * The synthetic demo's clock is frozen at its `asOf`; real data uses the browser clock.
  */
 async function load(): Promise<DataBundle> {
-  const get = async (p: string) => {
+  const json = async <T,>(p: string): Promise<T> => {
     const r = await fetch(new URL(p, document.baseURI), { cache: 'no-cache' });
-    if (!r.ok || !(r.headers.get('content-type') ?? '').includes('json')) throw new Error(`${p}: ${r.status}`);
-    return (await r.json()) as DataBundle;
+    if (!r.ok) throw new Error(`${p}: HTTP ${r.status}`);
+    return (await r.json()) as T;
   };
-  try { return await get('data/ingested/bundle.json'); } catch { /* no ingested data: fall through to demo */ }
-  return get('data/demo.json');
+  // data/manifest.json says which bundle is active; `npm run ingest` points it at ingested data, `npm run data:demo` at the demo.
+  const manifest = await json<{ bundle: string }>('data/manifest.json').catch(() => ({ bundle: 'data/demo.json' }));
+  return json<DataBundle>(manifest.bundle);
 }
 
 export function DataProvider({ children }: { children: ReactNode }) {

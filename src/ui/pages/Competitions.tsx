@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import type { Id, Match, SimulationResult, StandingRow } from '../../domain/types';
 import { simulateAsync } from '../../engine/simulate';
 import { isRegularMatch } from '../../engine/standings';
-import { currentSeason, scoreFit, seasonTeams, standingsFor } from '../../store/derive';
+import { scoreFit, seasonTeams, standingsFor } from '../../store/derive';
 import { useData } from '../../store/data';
 import { usePrefs } from '../../store/prefs';
 import { Card, CompetitionSeasonPicker, Empty, FormBadges, MatchRow, Star, Tabs, TeamLink } from '../components';
@@ -165,4 +164,3 @@ function Simulation({ seasonId }: { seasonId: Id }) {
     </div>
   );
 }
-void currentSeason; void Link;

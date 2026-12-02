@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import type { Id } from '../../domain/types';
 import { aggregatePlayer, per80, PLAYER_STAT_KEYS, type PlayerStatKey } from '../../engine/metrics';
 import { RANKINGS, ROLE_OF, rankRole } from '../../engine/rankings';
 import { playerRowsForSeason, seasonsWithPlayerStats } from '../../store/derive';
@@ -87,4 +86,3 @@ function AgeScatter({ peers }: { peers: { age: number | undefined; score: number
   const sx = (a: number) => m.l + ((a - a0) / (a1 - a0)) * (W - m.l - m.r), sy = (s: number) => H - m.b - (s / 100) * (H - m.t - m.b);
   return <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Composite score by age"><line className="axis" x1={m.l} x2={W - m.r} y1={H - m.b} y2={H - m.b} /><line className="axis" x1={m.l} x2={m.l} y1={m.t} y2={H - m.b} />{[0, 50, 100].map((v) => <text key={v} x={m.l - 4} y={sy(v) + 3} textAnchor="end">{v}</text>)}{pts.map((p, i) => <circle key={i} cx={sx(p.age)} cy={sy(p.score)} r={p.me ? 6 : 4} fill={p.me ? 'var(--accent)' : 'var(--c1)'} opacity={0.85} />)}<text x={W - m.r} y={H - 8} textAnchor="end">age</text></svg>;
 }
-void ({} as Id);

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Id, Match } from '../../domain/types';
+import type { Match } from '../../domain/types';
 import { MENS_WORLD_CUP_FINALS, WOMENS_WORLD_CUP_FINALS, worldCupTitles } from '../../data/reference';
 import { eloTimeline } from '../../store/derive';
 import { useData } from '../../store/data';
@@ -64,4 +64,3 @@ function WC({ finals, titles }: { finals: [number, string, string, string, strin
   return (<><table><thead><tr><th>Year</th><th className="l">Winner</th><th className="l">Runner-up</th><th>Score</th></tr></thead><tbody>{finals.map(([y, w, r, s]) => <tr key={y}><td>{y}</td><td className="l"><b>{w}</b></td><td className="l">{r}</td><td>{s}</td></tr>)}</tbody></table>
     <p className="meta">Titles: {Object.entries(titles).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${k} ${v}`).join(' · ')}. Curated from general knowledge; verify against official records.</p></>);
 }
-void ({} as Id);

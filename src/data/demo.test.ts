@@ -57,6 +57,10 @@ describe('demo bundle integrity', () => {
       expect(Date.parse(s.madeAt)).toBeLessThan(Date.parse(m.kickoffUtc));
     }
   });
+  it('player names and ids are unique', () => {
+    expect(new Set(b.players.map((p) => p.name)).size).toBe(b.players.length);
+    expect(new Set(b.players.map((p) => p.id)).size).toBe(b.players.length);
+  });
   it('puzzle answers are valid options', () => {
     for (const p of b.puzzles.filter((x) => x.kind === 'trivia' || x.kind === 'guess-team')) expect(p.options).toContain(p.answer);
   });

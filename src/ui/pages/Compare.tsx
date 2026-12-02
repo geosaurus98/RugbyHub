@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import type { Id } from '../../domain/types';
 import { aggregatePlayer, allMetrics, per80, percentile, PLAYER_STAT_KEYS, type PlayerStatKey } from '../../engine/metrics';
-import { RANKINGS, ROLE_OF, rankRole } from '../../engine/rankings';
+import { ROLE_OF } from '../../engine/rankings';
 import { eloTimeline, playerRowsForSeason, seasonsWithPlayerStats, standingsFor } from '../../store/derive';
 import { useData } from '../../store/data';
 import { age, formOf, isFinished, num, pct, resultFor } from '../helpers';
@@ -37,7 +37,6 @@ function PlayerCompare() {
     return v === undefined || (tot(pid).minutes ?? 0) < minMin ? undefined : percentile(v, pop);
   };
   const roles = new Set(players.map((p) => ROLE_OF[p.position]));
-  void RANKINGS; void rankRole;
   return (
     <div className="grid">
       <div className="filters">

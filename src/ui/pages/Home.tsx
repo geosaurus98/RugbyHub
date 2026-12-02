@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import type { Id, Match } from '../../domain/types';
+import type { Id } from '../../domain/types';
 import { dailyIndex } from '../../data/reference';
 import { aggregatePlayer, per80 } from '../../engine/metrics';
 import { simulate } from '../../engine/simulate';
@@ -134,4 +134,3 @@ function Standouts() {
   if (!rows.length) return <Card title="Recent standout performances"><Empty>No player statistics yet.</Empty></Card>;
   return <Card title={`Standout performances — round ${round}`}><table><tbody>{rows.map(({ r }) => <tr key={r.matchId + r.playerId}><td className="l"><Link to={`/players/${encodeURIComponent(r.playerId)}`}>{bundle.players.find((p) => p.id === r.playerId)?.name}</Link> <span className="meta">{d.teamById.get(r.teamId)?.short}</span></td><td>{r.tries ? `${r.tries} try` : ''}</td><td>{r.points ?? '—'} pts</td><td>{r.metresGained ?? '—'} m</td></tr>)}</tbody></table><p className="meta">Descriptive contribution ordering (points, tries, metres, tackles), not a rating.</p></Card>;
 }
-void ({} as Match);

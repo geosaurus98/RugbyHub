@@ -30,7 +30,7 @@ export default function Scores() {
     return [...by.entries()].sort((a, b) => Number(a[0]) - Number(b[0]) || a[0].localeCompare(b[0]));
   }, [bundle, season, comp, team, status]); // eslint-disable-line react-hooks/exhaustive-deps
   const near = useMemo(() => {
-    const ds = [...new Set(bundle.matches.filter(filter).map((m) => localDate(m.kickoffUtc, prefs.timeZone)))].sort(); // eslint-disable-line react-hooks/exhaustive-deps
+    const ds = [...new Set(bundle.matches.filter(filter).map((m) => localDate(m.kickoffUtc, prefs.timeZone)))].sort();  
     return { prev: [...ds].reverse().find((x) => x < date), next: ds.find((x) => x > date) };
   }, [bundle, date, comp, team, status, season, prefs.timeZone]); // eslint-disable-line react-hooks/exhaustive-deps
 

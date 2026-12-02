@@ -27,7 +27,7 @@ export default function MyTeam() {
   if (!fav) {
     return (
       <div><h1>My Team</h1><Empty>Choose a team to follow and this page combines its fixtures, standings, form, probabilities and player milestones.</Empty>
-        <Card title="Pick a team"><div className="chips">{bundle.teams.filter((t) => t.kind !== 'national' || true).map((t) => <button key={t.id} className="pill chip" onClick={() => toggleTeam(t.id)}>{t.name}</button>)}</div></Card></div>
+        <Card title="Pick a team"><div className="chips">{bundle.teams.map((t) => <button key={t.id} className="pill chip" onClick={() => toggleTeam(t.id)}>{t.name}</button>)}</div></Card></div>
     );
   }
   const team = d.teamById.get(fav)!;

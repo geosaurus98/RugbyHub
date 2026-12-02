@@ -6,11 +6,11 @@ import { MODELS } from '../../engine/models';
 import { METRICS, allMetrics, computeMetric, teamSamples } from '../../engine/metrics';
 import { predictFromScoreFit } from '../../engine/scoreModel';
 import { formatDateTime, localDate, zoneLabel } from '../../engine/timezone';
-import { eloTimeline, fittedModel, headlineModelId, scoreFit, standingsFor, competitionSeasons } from '../../store/derive';
+import { eloTimeline, fittedModel, headlineModelId, scoreFit, standingsFor } from '../../store/derive';
 import { useData } from '../../store/data';
 import { usePrefs } from '../../store/prefs';
 import { Card, CoveragePill, Empty, Estimate, FormBadges, MatchRow, ProbBar, StatusBlock, Tabs, TeamLink } from '../components';
-import { BarList, Histogram, LineChart } from '../charts';
+import { Histogram, LineChart } from '../charts';
 import { formOf, headToHead, isFinished, num, pct, teamMatches } from '../helpers';
 
 type Tab = 'preview' | 'live' | 'report' | 'timeline' | 'recap';
@@ -20,6 +20,7 @@ export default function MatchPage() {
   const { bundle, d } = useData();
   const m = d.matchById.get(decodeURIComponent(id));
   const [tab, setTab] = useState<Tab | undefined>();
+  const { prefs } = usePrefs();
   if (!m) return <Empty>Match not found.</Empty>;
   const finished = isFinished(m), live = m.status === 'live';
   const tabs: { id: Tab; label: string }[] = [
@@ -30,7 +31,6 @@ export default function MatchPage() {
   ];
   const cur = tab ?? (live ? 'live' : finished ? 'report' : 'preview');
   const comp = d.compById.get(m.competitionId);
-  const { prefs } = usePrefs();
   return (
     <div>
       <p className="meta"><Link to="/scores">Scores</Link> › {comp?.name} · {d.seasonById.get(m.seasonId)?.label} · Round {m.round}</p>
@@ -91,7 +91,6 @@ function Preview({ m }: { m: Match }) {
   const { prefs } = usePrefs();
   const seasonMs = bundle.matches.filter((x) => x.seasonId === m.seasonId);
   const compMs = bundle.matches.filter((x) => x.competitionId === m.competitionId);
-  const asOf = m.status === 'finished' ? m.kickoffUtc : d.now;
   const h = formOf(m.homeId, compMs, 10, m.kickoffUtc), a = formOf(m.awayId, compMs, 10, m.kickoffUtc);
   const h2h = headToHead(m.homeId, m.awayId, bundle.matches, m.kickoffUtc);
   const season = d.seasonById.get(m.seasonId)!;
@@ -113,7 +112,6 @@ function Preview({ m }: { m: Match }) {
   const metricRow = (id: Id) => allMetrics(id, seasonMs.filter((x) => x.kickoffUtc < m.kickoffUtc), bundle.teamStats);
   const hm = metricRow(m.homeId), am = metricRow(m.awayId);
   const keyMetrics = ['pointsPerMatch', 'pointsConcededPerMatch', 'triesPerMatch', 'triesConcededPerMatch', 'tackleCompletion', 'scrumSuccess', 'lineoutSuccess', 'penaltiesConcededPerMatch'];
-  void asOf; void prefs;
   return (
     <div className="grid">
       <div className="grid cols-2">
@@ -289,5 +287,3 @@ function Recap({ m }: { m: Match }) {
   );
 }
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-void BarList;
-void competitionSeasons;
