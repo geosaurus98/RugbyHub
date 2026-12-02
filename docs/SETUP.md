@@ -17,6 +17,15 @@ npm run ingest -- csv results.csv --competition "Super Rugby Pacific" --level cl
 ```
 Columns: `date,time,competition,season,round,home,away,homeScore,awayScore,homeTries,awayTries,neutral,venue`. Blank scores = not played; blank try counts stay missing (bonus points then show as incomplete). Output: `public/data/ingested/{raw,bundle.json}`, and `public/data/manifest.json` is switched to it. Re-importing is idempotent; finished matches cannot be dragged back by stale rows. Teams are created from distinct names on the first import — review them (short codes, colours, aliases).
 
+**API-Sports (recommended first source):**
+```bash
+export APISPORTS_KEY=…          # from your API-Sports dashboard; do not commit it or pass it with --key
+npm run ingest -- apisports-leagues                 # 1 request: which target competitions does your key cover?
+npm run ingest -- apisports-leagues --search "super rugby|npc"
+npm run ingest -- apisports --league <id> --season 2025 --competition "Super Rugby Pacific"
+```
+`apisports-leagues` costs one request and reports each target competition as found/not found by name, with the seasons the API lists, plus your remaining daily quota (free plan: 100/day). A name match is a lead only; confirm with a real `apisports` run. Teams are created from the API's team ids (`providerIds.apisports`), so later renames don't break matching — review short codes, colours and aliases afterwards. Plan restrictions (e.g. a free plan asking for a restricted season) are reported as `unauthorised`, quota exhaustion as `rate-limited`, and nothing is written on error. Only results and fixtures are ingested: the app's player, event, line-up and advanced-metric pages stay empty for these competitions until a provider with that data is added. Check the API-Sports terms before publishing ingested data on a public site.
+
 **TheSportsDB:**
 ```bash
 THESPORTSDB_KEY=… npm run ingest -- tsdb --league <id> --season 2026 --competition "Super Rugby Pacific" --teams teams.json
