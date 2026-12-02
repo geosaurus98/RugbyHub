@@ -3,7 +3,7 @@ export class ProviderError extends Error {
   constructor(message: string, readonly kind: 'rate-limited' | 'unavailable' | 'bad-response' | 'unauthorised' | 'not-found', readonly status?: number) { super(message); }
 }
 
-export interface HttpOptions { fetchImpl?: typeof fetch; sleep?: (ms: number) => Promise<void>; minIntervalMs?: number; maxRetries?: number; baseDelayMs?: number; now?: () => number }
+export interface HttpOptions { /** Called with every successful response (e.g. to read quota headers). */ onResponse?: (res: Response) => void; fetchImpl?: typeof fetch; sleep?: (ms: number) => Promise<void>; minIntervalMs?: number; maxRetries?: number; baseDelayMs?: number; now?: () => number }
 
 export function createHttp(o: HttpOptions = {}) {
   const f = o.fetchImpl ?? fetch;
@@ -24,6 +24,7 @@ export function createHttp(o: HttpOptions = {}) {
         await sleep(base * 2 ** attempt); continue;
       }
       if (res.ok) {
+        o.onResponse?.(res);
         try { return await res.json(); } catch { throw new ProviderError('response was not valid JSON', 'bad-response', res.status); }
       }
       if (res.status === 401 || res.status === 403) throw new ProviderError('credentials rejected or plan does not include this endpoint', 'unauthorised', res.status);

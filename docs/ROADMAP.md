@@ -12,6 +12,7 @@ Status: **implemented** (working, tested), **partial** (works within stated limi
 | Platform | Push/other notifications | planned | Needs a backend or push service; not available on static hosting. |
 | Data | Domain model (all 21 requested entities), Zod schemas, provenance & coverage flags | implemented | src/domain. |
 | Data | CSV importer, identity matching, fixture-update merge, rate-limited provider HTTP | implemented | Tested. |
+| Data | API-Sports adapter + league coverage command | partial | Fixtures/results only. Validated strictly and tested against mocks; not yet run against the live API. Free-plan season restrictions are reported as errors. |
 | Data | TheSportsDB adapter | partial | Implemented and failure-tested; could not be run against the live API from the build sandbox. Free tier limits apply. |
 | Data | Real competition data for Super Rugby Pacific, NPC, Farah Palmer Cup, Aupiki, Six Nations, etc. | unavailable | Needs a verified provider key or licensed dataset (see provider matrix). The app ships with a labelled SYNTHETIC demo instead. |
 | Data | Official World Rugby rankings | unavailable | No verified machine-readable source; RankingSnapshot supports it. |

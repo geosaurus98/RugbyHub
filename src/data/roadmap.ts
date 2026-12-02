@@ -9,6 +9,7 @@ export const ROADMAP: Item[] = [
   { area: 'Platform', feature: 'Push/other notifications', status: 'planned', note: 'Needs a backend or push service; not available on static hosting.' },
   { area: 'Data', feature: 'Domain model (all 21 requested entities), Zod schemas, provenance & coverage flags', status: 'implemented', note: 'src/domain.' },
   { area: 'Data', feature: 'CSV importer, identity matching, fixture-update merge, rate-limited provider HTTP', status: 'implemented', note: 'Tested.' },
+  { area: 'Data', feature: 'API-Sports adapter + league coverage command', status: 'partial', note: 'Fixtures/results only. Validated strictly and tested against mocks; not yet run against the live API. Free-plan season restrictions are reported as errors.' },
   { area: 'Data', feature: 'TheSportsDB adapter', status: 'partial', note: 'Implemented and failure-tested; could not be run against the live API from the build sandbox. Free tier limits apply.' },
   { area: 'Data', feature: 'Real competition data for Super Rugby Pacific, NPC, Farah Palmer Cup, Aupiki, Six Nations, etc.', status: 'unavailable', note: 'Needs a verified provider key or licensed dataset (see provider matrix). The app ships with a labelled SYNTHETIC demo instead.' },
   { area: 'Data', feature: 'Official World Rugby rankings', status: 'unavailable', note: 'No verified machine-readable source; RankingSnapshot supports it.' },
