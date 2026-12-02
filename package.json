@@ -13,7 +13,8 @@
     "e2e": "playwright test --trace off",
     "data:demo": "tsx scripts/generate-demo.ts",
     "ingest": "tsx scripts/ingest.ts",
-    "backtest": "tsx scripts/backtest.ts"
+    "backtest": "tsx scripts/backtest.ts",
+    "docs": "tsx scripts/gen-roadmap.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
