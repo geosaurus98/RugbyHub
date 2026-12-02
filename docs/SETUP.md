@@ -41,3 +41,6 @@ Static hosting has no scheduler. Options: run `npm run ingest …` locally and r
 npm run typecheck && npm run lint && npm test && npm run build && npm run e2e
 ```
 The e2e suite uses the pre-installed Chromium at `/opt/pw-browsers/chromium` (override with `CHROMIUM_PATH`).
+
+## GitHub Pages
+The repo includes `.github/workflows/pages.yml`, which type-checks, lints, tests, builds and deploys `dist/` on every push to `main`. In the repository settings, set **Pages → Source** to **GitHub Actions** (not “Deploy from a branch”: the app must be built, and serving the repo root would only show the README). The build uses a relative base path and hash routing, so it works under `https://<user>.github.io/RugbyHub/` with no extra configuration. The committed synthetic demo bundle is what gets published unless you add real data (see above, and mind provider licence terms before publishing ingested data).
